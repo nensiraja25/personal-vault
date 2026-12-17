@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #fbf8f2;
+  --side: #f4efe6;
+  --panel: #fffdf9;
+  --ink: #2c2a35;
+  --mute: #7b7783;
+  --line: #ebe5d9;
+  --lav: #e6dff6;
+  --lav-d: #8f7fcf;
+  --sky: #d9e8f3;
+  --sky-d: #5f93b9;
+  --sage: #dce8d8;
+  --sage-d: #6f9a6a;
+  --rose: #f5dcd8;
+  --rose-d: #c0675c;
+  --shadow: 0 1px 2px rgba(60, 50, 80, 0.05), 0 6px 20px -8px rgba(60, 50, 80, 0.12);
+}
+[data-theme="lavender"] {
+  --bg: #f6f3fc; --side: #ede8f8; --panel: #fdfcff; --line: #e3dcf2; --lav: #e2d9f7; --lav-d: #7d6bc4;
+}
+[data-theme="sage"] {
+  --bg: #f5f8f2; --side: #e9f0e5; --panel: #fcfdfa; --line: #dfe8da; --lav: #e0e8f3; --lav-d: #5f8a5a; --sky-d: #6b8fb0;
+}
+[data-theme="night"] {
+  --bg: #1d1c24; --side: #17161d; --panel: #26252f; --ink: #ece9f4; --mute: #9d98a8; --line: #36343f;
+  --lav: #3a3552; --lav-d: #b2a4ea; --sky: #26394a; --sky-d: #8ab8dc; --sage: #2a3b2d; --sage-d: #92c18c;
+  --rose: #4a2d2b; --rose-d: #e49a90; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px -8px rgba(0,0,0,.5);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-side: var(--side);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-lav: var(--lav);
+  --color-lav-d: var(--lav-d);
+  --color-sky: var(--sky);
+  --color-sky-d: var(--sky-d);
+  --color-sage: var(--sage);
+  --color-sage-d: var(--sage-d);
+  --color-rose: var(--rose);
+  --color-rose-d: var(--rose-d);
+  --font-sans: -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --font-serif: "New York", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --shadow-soft: var(--shadow);
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  user-select: none;
+}
+input, textarea, pre, .selectable { user-select: text; }
+::selection { background: var(--lav); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--line); border-radius: 10px; border: 2px solid transparent; background-clip: content-box; }
+:focus-visible { outline: 2px solid var(--lav-d); outline-offset: 2px; }
+.drag-region { -webkit-app-region: drag; }
+.no-drag { -webkit-app-region: no-drag; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
